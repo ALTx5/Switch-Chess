@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Switch Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro">
+      <div class="eyebrow">A CHESS VARIANT</div>
+      <h1>Switch<br><span>Chess.</span></h1>
+      <p>Capture a piece and become it. Every trade rewrites the board.</p>
+      <div class="rule-card">
+        <div class="rule-icon">↻</div>
+        <div><strong>The switch rule</strong><br><span>Your color stays the same. Your piece type changes—except the king, which always stays a king.</span></div>
+      </div>
+      <p class="fine-print">The king never transforms when capturing. Protect it: checkmate wins. Pawns promote on the final rank.</p>
+    </section>
+
+    <section class="game-panel">
+      <header class="game-header">
+        <div>
+          <span class="turn-dot" id="turnDot"></span>
+          <span id="turnLabel">White to move</span>
+        </div>
+        <div class="controls">
+          <button id="modeBtn" type="button" aria-label="Change game mode">♟ <span id="modeLabel">2 Players</span></button>
+          <button id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+          <button id="undoBtn" type="button" aria-label="Undo last move">↶ <span>Undo</span></button>
+          <button id="resetBtn" type="button">New game</button>
+        </div>
+      </header>
+
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+        <div id="announcement" class="announcement" aria-live="polite"></div>
+      </div>
+
+      <footer class="game-footer">
+        <div class="move-review">
+          <button id="prevMoveBtn" type="button" aria-label="View previous move">←</button>
+          <button id="nextMoveBtn" type="button" aria-label="View next move">→</button>
+          <div id="lastMove">Select a piece to begin</div>
+        </div>
+        <div class="legend"><i class="move-key"></i> Move <i class="capture-key"></i> Capture + switch</div>
+      </footer>
+    </section>
+  </main>
+  <div id="modeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modeTitle">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow">NEW GAME</div>
+      <h2 id="modeTitle">Choose your opponent</h2>
+      <button class="mode-choice" data-mode="pvp"><b>Two players</b><span>Play locally · board rotates each turn</span></button>
+      <div class="ai-options">
+        <label>Your color
+          <select id="colorChoice"><option value="white">White</option><option value="black">Black</option><option value="random">Random</option></select>
+        </label>
+        <label>Computer rating
+          <select id="eloChoice"><option value="600">600 Elo · Beginner</option><option value="1000">1000 Elo · Casual</option><option value="1400" selected>1400 Elo · Club</option><option value="1800">1800 Elo · Strong</option></select>
+        </label>
+      </div>
+      <button class="mode-choice primary-choice" data-mode="ai"><b>Play the computer</b><span id="aiChoiceSummary">Choose your color and difficulty</span></button>
+    </div>
+  </div>
+  <div id="promotionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+    <div class="modal-card promotion-card">
+      <div class="eyebrow">PAWN PROMOTION</div>
+      <h2 id="promotionTitle">Choose a piece</h2>
+      <p>Your pawn reached the back rank.</p>
+      <div class="promotion-options">
+        <button data-promote="queen" aria-label="Promote to queen"></button>
+        <button data-promote="rook" aria-label="Promote to rook"></button>
+        <button data-promote="bishop" aria-label="Promote to bishop"></button>
+        <button data-promote="knight" aria-label="Promote to knight"></button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
